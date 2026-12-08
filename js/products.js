@@ -112,9 +112,9 @@ var PRODUCTS = [
     description: "Crown of thorns cross on the front. FIND YOUR ONE MORE and MAKE HEAVEN CROWDED with three crosses at sunrise on the back.",
     sizes: ["S", "M", "L", "XL", "2XL"],
     colors: {
-      black: { front: "images/products/find-your-one-more/black-front.webp", back: "images/products/find-your-one-more/black-back.webp" },
-      brown: { front: "images/products/find-your-one-more/brown-front.webp", back: "images/products/find-your-one-more/brown-back.webp" },
-      sage:  { front: "images/products/find-your-one-more/sage-front.webp", back: "images/products/find-your-one-more/sage-back.webp" }
+      black: { front: "images/products/find-your-one-more/black-front.webp?v=2", back: "images/products/find-your-one-more/black-back.webp" },
+      brown: { front: "images/products/find-your-one-more/brown-front.webp?v=2", back: "images/products/find-your-one-more/brown-back.webp" },
+      sage:  { front: "images/products/find-your-one-more/sage-front.webp?v=2", back: "images/products/find-your-one-more/sage-back.webp" }
     }
   },
   {
