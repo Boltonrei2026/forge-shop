@@ -68,7 +68,9 @@ var COLORS = {
   royal:      { label: "Royal",        hex: "#386CC2" },
   azalea:     { label: "Azalea",       hex: "#F28BAC" },
   light_pink: { label: "Light Pink",   hex: "#F2BEC2" },
-  gold:       { label: "Gold",         hex: "#F29F30" }
+  gold:       { label: "Gold",         hex: "#F29F30" },
+  sage:       { label: "Sage", hex: "#9A967E" },
+  brown:      { label: "Brown", hex: "#726655" }
 };
 
 /* PRODUCTS: one entry = one product. Each color has its own front + back image.
@@ -99,6 +101,33 @@ var PRODUCTS = [
       black: { front: "images/products/as-iron-sharpens-iron/black-front.webp", back: "images/products/as-iron-sharpens-iron/black-back.webp" },
       navy:  { front: "images/products/as-iron-sharpens-iron/navy-front.webp", back: "images/products/as-iron-sharpens-iron/navy-back.webp" },
       red:   { front: "images/products/as-iron-sharpens-iron/red-front.webp", back: "images/products/as-iron-sharpens-iron/red-back.webp" }
+    }
+  },
+  {
+    id: "find-your-one-more",
+    preview: "back",                           // opens on the back view
+    name: "Find Your One More",
+    price: 35,
+    categories: ["men", "faith"],
+    description: "Crown of thorns cross on the front. FIND YOUR ONE MORE and MAKE HEAVEN CROWDED with three crosses at sunrise on the back.",
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    colors: {
+      black: { front: "images/products/find-your-one-more/black-front.webp", back: "images/products/find-your-one-more/black-back.webp" },
+      brown: { front: "images/products/find-your-one-more/brown-front.webp", back: "images/products/find-your-one-more/brown-back.webp" },
+      sage:  { front: "images/products/find-your-one-more/sage-front.webp", back: "images/products/find-your-one-more/sage-back.webp" }
+    }
+  },
+  {
+    id: "forged-in-the-fire",
+    preview: "back",                           // opens on the back view
+    name: "Forged in the Fire",
+    price: 35,
+    categories: ["men", "faith"],
+    description: "Crown of thorns cross on the front. FORGED IN THE FIRE with DANIEL 3:16-27 on the back.",
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    colors: {
+      black:    { front: "images/products/forged-in-the-fire/black-front.webp", back: "images/products/forged-in-the-fire/black-back.webp" },
+      charcoal: { front: "images/products/forged-in-the-fire/charcoal-front.webp", back: "images/products/forged-in-the-fire/charcoal-back.webp" }
     }
   },
   {
