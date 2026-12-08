@@ -85,9 +85,9 @@ var PRODUCTS = [
     description: "Vertical FORGED down the front. FORGED FOR MORE across the back with Forge branding and A BRIGHTER GENERATION.",
     sizes: ["S", "M", "L", "XL", "2XL"],
     colors: {
-      black: { front: "images/products/forged-for-more/black-front.webp", back: "images/products/forged-for-more/black-back.webp" },
-      navy:  { front: "images/products/forged-for-more/navy-front.webp", back: "images/products/forged-for-more/navy-back.webp" },
-      red:   { front: "images/products/forged-for-more/red-front.webp", back: "images/products/forged-for-more/red-back.webp" }
+      black: { front: "images/products/forged-for-more/black-front.webp?v=2", back: "images/products/forged-for-more/black-back.webp?v=2" },
+      navy:  { front: "images/products/forged-for-more/navy-front.webp?v=2", back: "images/products/forged-for-more/navy-back.webp?v=2" },
+      red:   { front: "images/products/forged-for-more/red-front.webp?v=2", back: "images/products/forged-for-more/red-back.webp?v=2" }
     }
   },
   {
