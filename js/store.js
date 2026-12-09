@@ -17,6 +17,12 @@
     });
   };
   var byId = function (id) { return PRODUCTS.find(function (p) { return p.id === id; }); };
+  // Adult shirts print at PODpartner and can ship expedited. Kids' shirts print at Printful. Same rule as functions/_lib/catalog.js
+  var canExpedite = function (p) {
+    if (!p || typeof SHIPPING === "undefined" || !(SHIPPING.expedited > 0)) return false;
+    if (p.fulfillment) return p.fulfillment === "podpartner";
+    return !p.categories.some(function (c) { return c === "boys" || c === "girls"; });
+  };
   var colorInfo = function (k) { return COLORS[k] || { label: k, hex: "#8A94A8" }; };
   // Kids' shirts: only offer color/size combos that exist in Printful (data/printful-variants.json)
   var PF = null;
@@ -239,7 +245,7 @@
         '<p class="fm-pdp__label">Quantity</p><div class="fm-qty"><button type="button" data-action="qty-dec" aria-label="Decrease quantity">&minus;</button>' +
         '<span data-qty aria-live="polite">1</span><button type="button" data-action="qty-inc" aria-label="Increase quantity">+</button></div>' +
         '<div class="fm-pdp__buy"><button type="button" class="fm-btn fm-btn--gold fm-btn--block" data-action="add">Add to cart</button>' +
-        '<p class="fm-pdp__ship">' + (typeof SHIPPING !== "undefined" ? "Free standard shipping on orders over " + money(SHIPPING.freeOver) + '. Printed to order. <a href="/help" data-link>Shipping &amp; returns</a>' : "Shipping calculated at checkout.") + "</p></div></div></div>" +
+        '<p class="fm-pdp__ship">' + (typeof SHIPPING !== "undefined" ? "Free standard shipping on orders over " + money(SHIPPING.freeOver) + "." + (canExpedite(p) ? " Expedited shipping available at checkout." : "") + ' Printed to order. <a href="/help" data-link>Shipping &amp; returns</a>' : "Shipping calculated at checkout.") + "</p></div></div></div>" +
       (related.length ? '<section class="fm-related" aria-labelledby="fm-rel-title"><h2 class="fm-section-title fm-display" id="fm-rel-title">More from the ' +
         esc(c.label.toLowerCase()) + "'s collection</h2>" + gridHTML(related) + "</section>" : "") +
       "</div></div>";
@@ -299,7 +305,7 @@
     var mail = '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>";
     var sec = function (title, items) {
       return '<section class="fm-help__sec"><h2 class="fm-section-title fm-display">' + title + "</h2><ul>" +
-        items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></section>";
+        items.filter(Boolean).map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></section>";
     };
     view.innerHTML = '<div class="fm-page"><div class="fm-wrap fm-help">' + crumbs([["Shop", "/"], ["Help", "/help"]]) +
       '<div class="fm-page__head"><div><h1 class="fm-page__title fm-display">Help</h1><p class="fm-page__intro">Shipping, returns, and answers to common questions.</p></div></div>' +
@@ -311,6 +317,7 @@
       sec("Shipping", [
         "We ship to US addresses only.",
         "Free standard shipping on orders over " + money(free.freeOver) + ". Otherwise " + money(free.flatRate) + " flat.",
+        free.expedited > 0 ? "Need it sooner? Choose expedited shipping at checkout for " + money(free.expedited) + ". It is offered when every shirt in your cart is an adult shirt. It speeds up delivery after your shirt is printed. Printing time stays the same." : "",
         "Each shirt is printed to order, which usually takes a few business days before it ships.",
         "Kids' and adult shirts are printed at different facilities, so they may arrive in separate packages.",
         "Please double-check your address at checkout. If a package comes back because the address was incorrect or it went unclaimed, we can reship it for a shipping fee."
@@ -387,7 +394,9 @@
       var left = SHIPPING.freeOver - order.subtotal;
       $("#fm-ship-note").textContent = (left > 0
         ? "Add " + money(left) + " more for free shipping. Otherwise " + money(SHIPPING.flatRate) + " flat."
-        : "You've got free standard shipping.") + " Tax calculated at checkout.";
+        : "You've got free standard shipping.") +
+        (count > 0 && cart.every(function (i) { return canExpedite(byId(i.id)); }) ? " Expedited shipping is " + money(SHIPPING.expedited) + " at checkout." : "") +
+        " Tax calculated at checkout.";
     }
     $("#fm-checkout").disabled = count === 0;
     if (count === 0) $("#fm-checkout-note").hidden = true;

@@ -256,8 +256,10 @@ function forgeMerchCheckout(order) {
 }
 
 /* SHIPPING (used by the cart and by checkout)
-   freeOver: order subtotal for free standard shipping. flatRate: shipping under that. */
-var SHIPPING = { freeOver: 70, flatRate: 12, countries: ["US"] };
+   freeOver: order subtotal for free standard shipping. flatRate: shipping under that.
+   expedited: price of expedited shipping. Offered only when every shirt in the cart is an adult
+   (PODpartner) shirt, and charged in full even on orders over freeOver. Set to 0 to turn it off. */
+var SHIPPING = { freeOver: 70, flatRate: 12, expedited: 44.99, countries: ["US"] };
 
 /* Lets the checkout server read this file. Leave this line last. */
 if (typeof module !== "undefined") module.exports = { SITE: SITE, COLORS: COLORS, PRODUCTS: PRODUCTS, TRACKS: TRACKS, SHIPPING: SHIPPING };

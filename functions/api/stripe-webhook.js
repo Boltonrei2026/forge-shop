@@ -1,6 +1,6 @@
 // POST /api/stripe-webhook  (Stripe calls this after a successful payment)
 // Kids' items -> Printful order. Adult items -> order alert to GHL (place at PODpartner by hand).
-import { byId, colorLabel, fulfillmentOf, printfulVariantId, stripe, json } from "../_lib/catalog.js";
+import { SHIPPING, byId, colorLabel, fulfillmentOf, printfulVariantId, stripe, json } from "../_lib/catalog.js";
 
 export async function onRequestPost({ request, env }) {
   const payload = await request.text();
@@ -26,6 +26,18 @@ export async function onRequestPost({ request, env }) {
     if (!p) { problems.push("Unknown product " + md.product_id); podpartner.push(item); continue; }
     (fulfillmentOf(p) === "printful" ? printful : podpartner).push(item);
   }
+
+  // ---- Which shipping the customer paid for (checkout.js tags each rate with metadata.method) ----
+  const shipCost = session.shipping_cost || {};
+  const expeditedCents = SHIPPING.expedited > 0 ? Math.round(SHIPPING.expedited * 100) : -1;
+  let shipMethod = shipCost.amount_subtotal === expeditedCents ? "expedited" : "standard";
+  try {
+    const rateId = typeof shipCost.shipping_rate === "string" ? shipCost.shipping_rate : (shipCost.shipping_rate && shipCost.shipping_rate.id);
+    const r = rateId ? await stripe(env, "GET", "/v1/shipping_rates/" + rateId) : null;
+    if (r && r.metadata && r.metadata.method) shipMethod = r.metadata.method;
+  } catch (e) { /* keep the answer worked out from the amount paid */ }
+  const expedited = shipMethod === "expedited";
+  if (expedited && printful.length) problems.push("Expedited shipping was paid on an order with kids' items. Kids' items ship standard from Printful.");
 
   // ---- Printful (automatic) ----
   let printfulStatus = printful.length ? "" : "none";
@@ -66,7 +78,9 @@ export async function onRequestPost({ request, env }) {
     customer_phone: cust.phone || "",
     ship_address: [addr.line1, addr.line2, [addr.city, addr.state, addr.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", "),
     podpartner_items: podpartner.length ? podpartner.map(fmt).join("\n") : "none",
-    podpartner_action: podpartner.length ? "PLACE THIS ORDER AT PODPARTNER" : "none",
+    podpartner_action: podpartner.length ? "PLACE THIS ORDER AT PODPARTNER" + (expedited ? " WITH EXPEDITED SHIPPING" : "") : "none",
+    shipping_method: expedited ? "EXPEDITED" : "Standard",
+    shipping_paid: ((shipCost.amount_total || 0) / 100).toFixed(2),
     printful_items: printful.length ? printful.map(fmt).join("\n") : "none",
     printful_status: printfulStatus,
     problems: problems.join("; ") || "none"
