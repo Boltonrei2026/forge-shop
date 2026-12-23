@@ -351,7 +351,7 @@
       : buy.luluLink ? '<a class="fm-btn fm-btn--gold" href="' + esc(buy.luluLink) + '">' + esc(label) + "</a>"
       : '<a class="fm-btn fm-btn--gold" href="#fm-book-buy" data-book-jump>' + esc(label) + "</a>";
     var note = ready
-      ? "Checkout opens with Lulu, our book printer. Printed to order. Shipping is calculated at checkout, and books ship separately from apparel."
+      ? "Printed to order. Standard shipping takes about three to four weeks. Checkout opens with Lulu, our book printer. Shipping is calculated at checkout, and books ship separately from apparel."
       : "This book is not on sale yet. Check back soon.";
     view.innerHTML = '<div class="fm-page fm-book"><div class="fm-wrap">' +
       crumbs([["Shop", "/"]].concat(BOOK_LIST.length > 1 ? [["Books", "/books"]] : [], [[b.name, bookUrl(b)]])) +
@@ -439,6 +439,7 @@
         "Our books are printed to order by Lulu, our book printer. Book orders follow Lulu's policy, which is a little different from our apparel policy.",
         "Books have their own checkout. The buy button on a book's page opens a secure checkout run by Lulu, separate from the apparel cart.",
         "Shipping for a book is calculated at that checkout. The free shipping offer on apparel does not apply to books.",
+        "A book usually prints in 3 to 5 business days. With standard shipping, expect it about three to four weeks after you order. Faster shipping is offered at checkout.",
         "Books and shirts are made in different places, so they arrive in separate packages.",
         "Need to cancel a book order? Email us right away at " + mail + ". A book order goes to print about one hour after it is placed. After that, it can't be canceled or changed.",
         "Because every book is printed to order, we don't accept returns or exchanges for a change of mind.",
