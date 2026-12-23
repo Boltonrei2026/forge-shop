@@ -297,7 +297,7 @@ var BOOKS = [
     },
     wearIt: ["forged-for-more"],     // shirt ids shown under the book
     buy: {
-      luluLink: "",                  // >>> PASTE: Lulu direct checkout link
+      luluLink: "https://svc.lulu.com/?items=099247fd-c4fc-4a3a-894a-e1e79bd3b787",                  // >>> PASTE: Lulu direct checkout link
       luluEmbed: "",                 // >>> or PASTE: Lulu embed code (single quotes, one line)
       label: "Buy the hardcover"
     }
