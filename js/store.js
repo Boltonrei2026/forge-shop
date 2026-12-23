@@ -436,11 +436,14 @@
         "If tracking shows your package was delivered but you can't find it, please check with neighbors and your local post office first."
       ]) +
       (BOOK_LIST.length ? sec("Books", [
-        "Our books are printed to order by Lulu, our book printer.",
+        "Our books are printed to order by Lulu, our book printer. Book orders follow Lulu's policy, which is a little different from our apparel policy.",
         "Books have their own checkout. The buy button on a book's page opens a secure checkout run by Lulu, separate from the apparel cart.",
         "Shipping for a book is calculated at that checkout. The free shipping offer on apparel does not apply to books.",
         "Books and shirts are made in different places, so they arrive in separate packages.",
-        "If your book arrives damaged or misprinted, email us within 30 days of delivery with the email you ordered with and clear photos, and we'll get it replaced."
+        "Need to cancel a book order? Email us right away at " + mail + ". A book order goes to print about one hour after it is placed. After that, it can't be canceled or changed.",
+        "Because every book is printed to order, we don't accept returns or exchanges for a change of mind.",
+        "If your book arrives damaged, misprinted, or is the wrong item, we'll have a replacement printed and shipped to you free. Email us within 30 days of the date your order shipped, with the email you ordered with and clear photos of the problem.",
+        "If your book never arrives, email us within 30 days of the date your order shipped and we'll have a replacement sent."
       ]) : "") +
       sec("Sizing", [
         "Kids' shirts come in youth sizes. Adult shirts come in adult sizes S to 2XL.",
