@@ -244,6 +244,66 @@ var PRODUCTS = [
   }
 ];
 
+/* BOOKS: sold through Lulu (our book printer), outside the shirt cart.
+   TO TURN ON BUYING, fill in "buy" below:
+     luluLink:  the Lulu "direct checkout link"  (shows a gold Buy button in the shop's own style)
+     luluEmbed: the Lulu embed code, on one line, wrapped in single quotes  (shows Lulu's own button instead)
+   While both are "", the page shows "Coming soon" where the button goes. */
+var BOOKS = [
+  {
+    id: "forged-for-more",
+    name: "Forged for More",
+    byline: "Written by Carlos Bolton",
+    format: "Hardcover picture book",
+    price: 24.99,
+    tagline: "There is more in you than you can see.",
+    teaser: "A scrap of iron at the bottom of the pile. A Blacksmith who reaches down. And one sentence your family will keep saying.",
+    description: [
+      "Rusty is a bent, brown scrap of iron at the bottom of the pile. Nobody picks from the bottom of the pile.",
+      "Then a Blacksmith reaches down. Through fire, hammer, and water, Rusty finds out what he was made for, and who he was made to help."
+    ],
+    details: [
+      "Hardcover, 8.5 x 8.5 inches",
+      "34 full-color pages",
+      "Five Talk About It questions for after the last page",
+      "A note for grown-ups",
+      "ISBN 978-0-557-38105-0"
+    ],
+    cover: "images/books/forged-for-more/cover.webp",
+    coverSmall: "images/books/forged-for-more/cover-640.webp",
+    coverAlt: "Book cover of Forged for More. A small piece of glowing iron with a smiling face stands on an anvil, and its shadow on the wall is shaped like a key.",
+    spreads: [
+      { src: "images/books/forged-for-more/inside-1.webp", small: "images/books/forged-for-more/inside-1-1000.webp",
+        alt: "Pages 4 and 5. Rusty, a bent scrap of iron, watches a wagon of shiny new things roll past the scrap pile." },
+      { src: "images/books/forged-for-more/inside-2.webp", small: "images/books/forged-for-more/inside-2-1000.webp",
+        alt: "Pages 6 and 7. A big, warm hand lifts Rusty out of the pile. The Blacksmith says, There is more in you than you can see." },
+      { src: "images/books/forged-for-more/inside-3.webp", small: "images/books/forged-for-more/inside-3-1000.webp",
+        alt: "Pages 10 and 11. Rusty shakes in the Blacksmith's hands in front of the fire, then begins to glow." }
+    ],
+    talk: {
+      title: "Talk about it",
+      intro: "The book ends with five questions to ask after you close it. Here are two.",
+      questions: [
+        "How did Rusty feel at the bottom of the pile? Have you ever felt that way?",
+        "What is something hard you are learning right now? What might it be getting you ready for?"
+      ]
+    },
+    grownUps: {
+      title: "For grown-ups",
+      text: [
+        "Every child meets a hot fire sooner or later. A subject that will not click. A move. A season of feeling overlooked.",
+        "This book gives your family one sentence for those days. Say it at the kitchen table. Say it over the math page. Keep saying it until your child says it back."
+      ]
+    },
+    wearIt: ["forged-for-more"],     // shirt ids shown under the book
+    buy: {
+      luluLink: "",                  // >>> PASTE: Lulu direct checkout link
+      luluEmbed: "",                 // >>> or PASTE: Lulu embed code (single quotes, one line)
+      label: "Buy the hardcover"
+    }
+  }
+];
+
 /* CHECKOUT HOOK
    order = { items:[{id,name,color,colorLabel,size,qty,unitPrice,lineTotal}], subtotal, currency }
    Return true if you handled checkout. See the guide for options. */
@@ -262,4 +322,4 @@ function forgeMerchCheckout(order) {
 var SHIPPING = { freeOver: 70, flatRate: 12, expedited: 44.99, countries: ["US"] };
 
 /* Lets the checkout server read this file. Leave this line last. */
-if (typeof module !== "undefined") module.exports = { SITE: SITE, COLORS: COLORS, PRODUCTS: PRODUCTS, TRACKS: TRACKS, SHIPPING: SHIPPING };
+if (typeof module !== "undefined") module.exports = { SITE: SITE, COLORS: COLORS, PRODUCTS: PRODUCTS, TRACKS: TRACKS, SHIPPING: SHIPPING, BOOKS: BOOKS };

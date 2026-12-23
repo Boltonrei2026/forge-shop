@@ -300,3 +300,54 @@ html.fm-lock{overflow:hidden}
 #forge-merch .fm-help__sec a,#forge-merch .fm-pdp__ship a,#forge-merch .fm-policy-note a{color:var(--fm-fg);text-decoration:underline;text-underline-offset:3px}
 #forge-merch .fm-help .fm-btn{margin-top:20px}
 #forge-merch .fm-policy-note{margin-top:12px;font-size:13px;color:var(--fm-dim);line-height:1.5}
+
+/* ---------- Books ---------- */
+#forge-merch .fm-card__format{margin-top:8px;font-size:13px;font-weight:600;color:var(--fm-dim)}
+#forge-merch .fm-card--book .fm-card__media{background:var(--fm-blue)}
+#forge-merch .fm-card--book .fm-card__media img{inset:12%;width:76%;height:76%;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+
+#forge-merch .fm-bookband{padding:clamp(64px,8vw,112px) 0 0}
+#forge-merch .fm-bookband__inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+#forge-merch .fm-bookband__cover{display:block;background:var(--fm-blue);padding:clamp(20px,4vw,56px)}
+#forge-merch .fm-bookband__cover img{width:100%;height:auto;aspect-ratio:1/1;box-shadow:0 20px 50px rgba(0,0,0,.55);transition:transform .5s ease}
+#forge-merch .fm-bookband__cover:hover img{transform:scale(1.02)}
+#forge-merch .fm-bookband__copy .fm-section-title{margin-top:14px;font-size:var(--fm-t-page)}
+#forge-merch .fm-bookband__format{margin-top:12px;font-size:15px;font-weight:600;color:var(--fm-dim)}
+#forge-merch .fm-bookband__text{margin-top:16px;max-width:40ch;font-size:clamp(17px,1.5vw,20px);color:rgba(255,255,255,.78)}
+#forge-merch .fm-bookband__copy .fm-btn{margin-top:26px}
+
+#forge-merch .fm-book{padding-bottom:0}
+#forge-merch .fm-book__stage{aspect-ratio:1/1;background:var(--fm-blue);display:flex;align-items:center;justify-content:center;padding:clamp(20px,5vw,64px)}
+#forge-merch .fm-book__stage img{width:100%;height:auto;aspect-ratio:1/1;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#forge-merch .fm-book__name{margin-top:12px}
+#forge-merch .fm-book__byline{margin-top:10px;font-size:15px;font-weight:600;color:var(--fm-dim)}
+#forge-merch .fm-book .fm-pdp__price + .fm-pdp__desc{margin-top:20px}
+#forge-merch .fm-book .fm-pdp__desc + .fm-pdp__desc{margin-top:12px}
+#forge-merch .fm-book__embed{min-height:50px}
+#forge-merch .fm-book__details{margin-top:28px;padding-top:20px;border-top:1px solid var(--fm-rule)}
+#forge-merch .fm-book__details li{position:relative;padding-left:18px;margin:8px 0;font-size:15px;color:var(--fm-dim)}
+#forge-merch .fm-book__details li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--fm-gold)}
+
+#forge-merch .fm-book__sec{margin-top:clamp(72px,9vw,120px)}
+#forge-merch .fm-book__sec .fm-section-title{margin-bottom:clamp(20px,3vw,32px)}
+#forge-merch .fm-book__spreads{display:grid;gap:clamp(16px,2.4vw,32px)}
+#forge-merch .fm-book__spread{position:relative;margin:0;aspect-ratio:2/1;background:var(--fm-blue);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#forge-merch .fm-book__spread img{width:100%;height:100%;object-fit:cover}
+#forge-merch .fm-book__spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:7%;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16) 46%,rgba(0,0,0,.26) 50%,rgba(0,0,0,.16) 54%,rgba(0,0,0,0))}
+
+#forge-merch .fm-book__band{margin-top:clamp(72px,9vw,120px);background:var(--fm-blue);padding:clamp(56px,7vw,96px) 0}
+#forge-merch .fm-book__notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+#forge-merch .fm-book__lead{margin-top:16px;max-width:46ch;font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.8)}
+#forge-merch .fm-book__questions{list-style:none;margin:22px 0 0;padding:0;counter-reset:fmq}
+#forge-merch .fm-book__questions li{position:relative;counter-increment:fmq;padding-left:44px;margin:16px 0;max-width:44ch;font-size:clamp(17px,1.4vw,19px);font-weight:600}
+#forge-merch .fm-book__questions li::before{content:counter(fmq);position:absolute;left:0;top:-.12em;font-family:var(--fm-display);font-weight:900;font-size:34px;line-height:1;color:var(--fm-gold)}
+#forge-merch .fm-book__statement p{max-width:16ch}
+#forge-merch .fm-book__statement .fm-btn{margin-top:clamp(28px,4vw,44px)}
+#forge-merch .fm-book__wear{padding-bottom:clamp(72px,9vw,120px)}
+#forge-merch .fm-book__wear .fm-section-title{margin-bottom:clamp(20px,3vw,32px)}
+@media (max-width:980px){
+  #forge-merch .fm-bookband__inner{grid-template-columns:1fr}
+  #forge-merch .fm-bookband__cover{max-width:440px}
+  #forge-merch .fm-book__notes{grid-template-columns:1fr}
+}
